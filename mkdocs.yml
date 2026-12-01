@@ -23,6 +23,7 @@ nav:
       - Testing: testing.md
       - CI/CD: ci-cd.md
   - About:
+      - License: license.md
       - Contributing: https://github.com/willtheorangeguy/.github/blob/main/CONTRIBUTING.md
       - Code of conduct: https://github.com/willtheorangeguy/.github/blob/main/CODE_OF_CONDUCT.md
       - Security: https://github.com/willtheorangeguy/.github/blob/main/SECURITY.md
