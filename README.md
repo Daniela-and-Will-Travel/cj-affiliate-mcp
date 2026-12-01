@@ -11,6 +11,7 @@
   <img alt="Docs Lint" src="https://github.com/Daniela-and-Will-Travel/cj-affiliate-mcp/actions/workflows/docs-lint.yml/badge.svg">
   <img alt="GitHub Issues" src="https://img.shields.io/github/issues/Daniela-and-Will-Travel/cj-affiliate-mcp">
   <img alt="GitHub Pull Requests" src="https://img.shields.io/github/issues-pr/Daniela-and-Will-Travel/cj-affiliate-mcp">
+  <a href="LICENSE.md"><img alt="MIT License" src="https://img.shields.io/github/license/Daniela-and-Will-Travel/cj-affiliate-mcp"></a>
 </div>
 
 <!-- Nav -->
@@ -72,4 +73,4 @@ and the [code of conduct](https://github.com/willtheorangeguy/.github/blob/main/
 
 ## License
 
-This repository has no license file.
+This project is licensed under the [MIT License](LICENSE.md).
