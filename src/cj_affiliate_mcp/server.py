@@ -5,13 +5,14 @@ import os
 from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.exceptions import ToolError
 
+from .credentials import load_token
 from .resolver import CJError, LinkSearch, Resolution, resolve
 
 
 def create_server(client_factory=None, default_website_id=None):
     server = FastMCP("CJ Affiliate Links", log_level="WARNING")
     if client_factory is None:
-        client_factory = lambda: LinkSearch(os.environ.get("CJ_API_TOKEN", ""))
+        client_factory = lambda: LinkSearch(load_token())
 
     @server.tool()
     def resolve_cj_link(

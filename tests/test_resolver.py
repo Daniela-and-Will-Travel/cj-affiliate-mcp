@@ -37,6 +37,14 @@ class ResolverTests(unittest.TestCase):
         self.assertEqual((result.status, result.method), ("resolved", "deep_link"))
         self.assertEqual(parse_qs(urlsplit(result.tracking_url).query), {"sid": ["campaign"], "url": [target]})
 
+    def test_legacy_http_default_only_used_to_match_an_eligible_https_link(self):
+        legacy = replace(BASE, default_url=TARGET.replace("https://", "http://"))
+        result = resolve(FixtureSearch([legacy]), TARGET, PID)
+        self.assertEqual(result.method, "deep_link")
+        self.assertEqual(parse_qs(urlsplit(result.tracking_url).query)["url"], [TARGET])
+        blocked = resolve(FixtureSearch([replace(legacy, deep_link_allowed=False)]), TARGET, PID)
+        self.assertEqual(blocked.status, "portal_required")
+
     def test_declined_and_mismatched_offers_require_portal(self):
         for offer in [
             replace(BASE, joined=False),

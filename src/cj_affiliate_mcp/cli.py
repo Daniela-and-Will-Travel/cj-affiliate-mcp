@@ -6,6 +6,7 @@ import os
 import sys
 from dataclasses import asdict
 
+from .credentials import load_token
 from .resolver import CJError, LinkSearch, resolve
 
 
@@ -20,7 +21,7 @@ def main():
     args = parser.parse_args()
     try:
         token = (sys.stdin.buffer.readline(4098).decode("ascii").rstrip("\r\n")
-                 if args.token_stdin else os.environ.get("CJ_API_TOKEN", ""))
+                 if args.token_stdin else load_token())
         result = resolve(
             LinkSearch(token), args.destination, args.website_id,
             advertiser_id=args.advertiser_id, advertiser_name=args.advertiser_name,

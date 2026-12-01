@@ -14,6 +14,7 @@ class CLITests(unittest.TestCase):
         stdout = io.StringIO()
         with patch.object(sys, "argv", ["cj-affiliate", TARGET, "--website-id", PID, "--link-id", "321"]), \
                 patch("cj_affiliate_mcp.cli.LinkSearch", return_value=FixtureSearch([BASE])), \
+                patch("cj_affiliate_mcp.cli.load_token", return_value="fixture"), \
                 redirect_stdout(stdout):
             main()
         info = json.loads(stdout.getvalue())

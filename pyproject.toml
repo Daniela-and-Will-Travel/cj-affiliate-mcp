@@ -7,7 +7,11 @@ name = "cj-affiliate-mcp"
 version = "0.1.0"
 description = "Local CJ Affiliate publisher link resolver and MCP server"
 requires-python = ">=3.11"
-dependencies = ["defusedxml>=0.7,<1", "mcp>=1.20,<2"]
+dependencies = [
+    "defusedxml>=0.7,<1",
+    "mcp>=1.20,<2",
+    "keyring>=25,<26; sys_platform == 'win32'",
+]
 
 [project.scripts]
 cj-affiliate = "cj_affiliate_mcp.cli:main"

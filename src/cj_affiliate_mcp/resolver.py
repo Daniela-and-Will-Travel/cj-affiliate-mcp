@@ -165,10 +165,14 @@ def candidates_from_page(offers, desired, website_id, advertiser_id, advertiser_
         targets = [value for key, value in query if key.casefold() == "url"]
         if len(targets) > 1:
             continue
-        current = strict_url(targets[0] if targets else offer.default_url)
-        if current is None or host(current) != host(desired):
+        current_url = targets[0] if targets else offer.default_url
+        current = strict_url(current_url)
+        # CJ can report a legacy HTTP landing page. Use its host for a
+        # permitted new HTTPS deep link, and never reuse the HTTP landing URL.
+        comparable = current or strict_url(re.sub(r"^http://", "https://", current_url, flags=re.I))
+        if comparable is None or host(comparable) != host(desired):
             continue
-        if same_page(current, desired):
+        if current is not None and same_page(current, desired):
             yield (0, offer.advertiser_id, ids[2], offer.tracking_url, "existing")
             continue
         if not offer.deep_link_allowed or not all(key.casefold() in {"url", "sid", "sg"} for key, _ in query):
