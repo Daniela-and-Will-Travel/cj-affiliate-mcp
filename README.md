@@ -1,34 +1,75 @@
-# CJ Affiliate link resolver and MCP
+<!-- Logo -->
+<h1 align="center">CJ Affiliate link resolver and MCP</h1>
 
-Resolve a link for a specific merchant page and your CJ promotional property. The resolver searches active CJ links and checks the returned relationship, property, tracking host, merchant domain, and deep-link permission. It returns an exact existing link when available, constructs a same-host deep link where allowed, or returns `portal_required` with the reason.
+<!-- Tagline -->
+<h4 align="center">Resolve tracking links for specific merchant pages and your CJ promotional property.</h4>
 
-This is an independent publisher tool for **CJ Affiliate**, using CJ's Link Search API. It does not visit tracking redirects, change CJ account settings, or publish content.
+<!-- Badges -->
+<div align="center">
+  <img alt="Tests" src="https://github.com/Daniela-and-Will-Travel/cj-affiliate-mcp/actions/workflows/test.yml/badge.svg">
+  <img alt="Docs" src="https://github.com/Daniela-and-Will-Travel/cj-affiliate-mcp/actions/workflows/docs.yml/badge.svg">
+  <img alt="Docs Lint" src="https://github.com/Daniela-and-Will-Travel/cj-affiliate-mcp/actions/workflows/docs-lint.yml/badge.svg">
+  <img alt="GitHub Issues" src="https://img.shields.io/github/issues/Daniela-and-Will-Travel/cj-affiliate-mcp">
+  <img alt="GitHub Pull Requests" src="https://img.shields.io/github/issues-pr/Daniela-and-Will-Travel/cj-affiliate-mcp">
+</div>
 
-## Local use
+<!-- Nav -->
+<p align="center">
+  <a href="#key-features">Key Features</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#usage">Usage</a> •
+  <a href="#documentation">Documentation</a> •
+  <a href="#support">Support</a> •
+  <a href="#contributing">Contributing</a> •
+  <a href="#license">License</a>
+</p>
 
-Use Python 3.11 or later. Install in an isolated environment with `python -m pip install .`. On Windows, open **Credential Manager → Windows Credentials → Add a generic credential**. Use `cj-affiliate-mcp` as the address, `publisher` as the username, and your CJ personal access token as the password. The CLI and MCP both read that entry as the current Windows user. On other platforms, make your token available as `CJ_API_TOKEN` through your local secret manager or launcher. An explicitly set launcher token takes precedence on Windows too. Set `CJ_WEBSITE_ID` to your promotional property's Website ID, or pass it for each request. Keep personal access tokens out of source files, example configs, and command arguments.
+This independent publisher tool uses the CJ Affiliate Link Search API to find
+links for a specific destination. Run it locally from the command line or
+through a Model Context Protocol (MCP) client.
 
-```sh
+## Key Features
+
+- Check advertiser relationships, promotional properties, tracking hosts, and merchant domains.
+- Keep a CJ-issued tracking link intact when it already points to the exact page.
+- Construct a same-host deep link when the offer permits it.
+- Return `portal_required` with a reason when the search cannot confirm an eligible link.
+
+## Installation
+
+From a checkout, install with Python 3.11 or later in a virtual environment.
+
+```bash
+python -m pip install .
+```
+
+## Usage
+
+Configure your CJ token, then substitute your destination and CJ IDs.
+[Credential setup](docs/configuration.md)
+
+```bash
 cj-affiliate "https://merchant.example/a-page" --website-id 12345 --link-id 67890
 ```
 
-If known, pass the CJ link ID from an approved tracking URL or the advertiser ID. A broad search is bounded and asks for an ID if it cannot establish a complete match.
+A `resolved` result includes the tracking URL as JSON.
 
-## Local MCP
+## Documentation
 
-Register the installed Python executable with your MCP client as a stdio command, with these arguments. The MCP uses the same credential source as the CLI.
+Start with the [documentation home](docs/index.md), or jump to
+[getting started](docs/getting-started.md), [configuration](docs/configuration.md),
+the [API reference](docs/api.md), or [troubleshooting](docs/troubleshooting.md).
 
-```sh
-codex mcp add cj-affiliate -- /absolute/path/to/python -m cj_affiliate_mcp.server
-```
+## Support
 
-The tool is `resolve_cj_link`. Its inputs mirror the CLI and its result contains `status`, `reason`, `destination`, `tracking_url`, `method`, `advertiser_id`, and `link_id`. A `resolved` result can be placed in a sponsored article anchor. A portal result has no tracking URL. Use CJ's generator for unsupported or ambiguous offers. Exact-link checks preserve query values, and the resolver avoids rewriting product-bound tracking links.
+File a [GitHub issue](https://github.com/Daniela-and-Will-Travel/cj-affiliate-mcp/issues/new/choose).
 
-Run `python -m unittest discover -s tests -v` in the project environment. The automated tests use synthetic CJ responses.
+## Contributing
 
-## CJ references
+See the [project setup](docs/development.md), the shared
+[contributing guide](https://github.com/willtheorangeguy/.github/blob/main/CONTRIBUTING.md),
+and the [code of conduct](https://github.com/willtheorangeguy/.github/blob/main/CODE_OF_CONDUCT.md).
 
-- [Publisher Link Search API](https://docs.cj.com/docs/linksearch-api)
-- [CJ tracking URL examples](https://docs.cj.com/docs/productfeed-api-search)
-- [CJ personal access tokens](https://developers.cj.com/authentication/overview)
-- [CJ Deep Link Generator](https://junction.cj.com/article/deep-linking-tools-publishers)
+## License
+
+This repository has no license file.

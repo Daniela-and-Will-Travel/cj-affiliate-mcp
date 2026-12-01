@@ -1,0 +1,32 @@
+INHERIT: .mkdocs-shared/shared/mkdocs.base.yml
+
+site_name: CJ Affiliate link resolver and MCP
+site_description: Resolve CJ Affiliate tracking links for specific merchant pages from a local CLI or MCP client.
+site_author: Daniela and Will Travel
+site_url: https://danielaandwilltravel.ca/cj-affiliate-mcp/
+repo_url: https://github.com/Daniela-and-Will-Travel/cj-affiliate-mcp
+repo_name: Daniela-and-Will-Travel/cj-affiliate-mcp
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; Daniela and Will Travel
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Installation: installation.md
+  - Configuration: configuration.md
+  - Architecture: architecture.md
+  - API: api.md
+  - Troubleshooting: troubleshooting.md
+  - FAQ: faq.md
+  - Development:
+      - Contributor setup: development.md
+      - Testing: testing.md
+      - CI/CD: ci-cd.md
+  - About:
+      - Contributing: https://github.com/willtheorangeguy/.github/blob/main/CONTRIBUTING.md
+      - Code of conduct: https://github.com/willtheorangeguy/.github/blob/main/CODE_OF_CONDUCT.md
+      - Security: https://github.com/willtheorangeguy/.github/blob/main/SECURITY.md
+
+exclude_docs: |
+  docs.instructions.md
+  internal/
